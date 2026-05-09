@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Liyanage Enterprises | Pro Billing Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+        }
+
+        body {
+            background: #eef2f8;
+            padding: 24px 20px;
+        }
+
+        .app-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(145deg, #0a2f28, #115e46);
+            padding: 28px 32px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        /* Search Area */
+        .search-area {
+            padding: 18px 28px;
+            background: #f9fbfe;
+            border-bottom: 1px solid #e4eaef;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            border-radius: 60px;
+            border: 1px solid #ccd7e4;
+            font-size: 0.9rem;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #1f8a5c;
+            box-shadow: 0 0 0 3px rgba(31, 138, 92, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #6b7a8a;
+        }
+
+        .btn-secondary {
+            background: #4a5d7a;
+            border: none;
+            color: white;
+            padding: 8px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .search-stats {
+            background: #e4f3ea;
+            padding: 6px 20px;
+            border-radius: 32px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1c6e43;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 20px 28px 8px 28px;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .product-table th {
+            background-color: #173e36;
+            color: white;
+            padding: 14px 10px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .product-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: middle;
+        }
+
+        .product-table tr:hover td {
+            background-color: #fafdff;
+        }
+
+        .qty-input {
+            width: 85px;
+            padding: 8px 6px;
+            border-radius: 20px;
+            border: 1px solid #cfe0e9;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .stock-green {
+            background: #dff3e3;
+            color: #1a6e44;
+        }
+
+        .stock-yellow {
+            background: #fff0da;
+            color: #b45309;
+        }
+
+        .stock-red {
+            background: #ffe2df;
+            color: #b91c1c;
+        }
+
+        .discount-text {
+            font-weight: 700;
+            color: #1f704b;
+        }
+
+        .btn-add {
+            background: #227a5c;
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:disabled {
+            background: #adb7bd;
+            cursor: not-allowed;
+        }
+
+        .error-msg {
+            color: #c7362b;
+            background: #ffe8e6;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        /* Bill Panel */
+        .bill-section {
+            margin: 28px 28px 36px 28px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9f0f5;
+            overflow: hidden;
+        }
+
+        .bill-header {
+            background: #1f5e4c;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .bill-header h3 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .bill-actions button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-left: 12px;
+            transition: 0.2s;
+        }
+
+        .bill-actions button:hover {
+            background: white;
+            color: #1f5e4c;
+        }
+
+        .cart-items {
+            max-height: 280px;
+            overflow-y: auto;
+            background: #fefefe;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            border-bottom: 1px solid #ecf3ef;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cart-item-name {
+            flex: 3;
+            font-weight: 600;
+            color: #1e2a2a;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-qty {
+            background: #eef3f0;
+            padding: 5px 15px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            flex: 1;
+            text-align: right;
+            color: #2b5e4a;
+            font-weight: 500;
+        }
+
+        .cart-item-total {
+            flex: 1;
+            text-align: right;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #1a4a3a;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #b91c1c;
+            width: 32px;
+            border-radius: 50%;
+            transition: 0.1s;
+            font-weight: bold;
+        }
+
+        .btn-remove:hover {
+            background: #ffefef;
+        }
+
+        .summary-area {
+            padding: 20px 28px 28px;
+            background: #fafefc;
+            border-top: 2px solid #e2efe9;
+        }
+
+        .subtotal-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1e3a3a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #cfe2d8;
+        }
+
+        .discount-panel {
+            background: #f3f9fe;
+            border-radius: 28px;
+            padding: 16px 24px;
+            margin: 16px 0 22px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .discount-label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1f6392;
+        }
+
+        .discount-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .discount-controls input {
+            padding: 10px 14px;
+            border-radius: 60px;
+            border: 1px solid #cfe0e9;
+            width: 105px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .btn-apply {
+            background: #227a5c;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-clear-discount {
+            background: #6c757d;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .final-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e6f2ef;
+            padding: 18px 28px;
+            border-radius: 48px;
+            margin-top: 12px;
+        }
+
+        .final-label {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1f5343;
+        }
+
+        .final-amount {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #0f3f33;
+            background: #ffffffcc;
+            padding: 6px 28px;
+            border-radius: 60px;
+            letter-spacing: 1px;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 48px 24px;
+            color: #94ada2;
+            font-size: 1rem;
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0b2b26, #021813);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.25s, opacity 0.25s;
+        }
+
+        .loading-screen.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .welcome-text {
+            text-align: center;
+        }
+
+        .welcome-word {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ffdd88;
+            animation: pulseGlow 1.2s infinite;
+            letter-spacing: 6px;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                text-shadow: 0 0 5px #facc15;
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 30px #facc15, 0 0 15px #ffb347;
+                transform: scale(1.02);
+            }
+            100% {
+                text-shadow: 0 0 5px #facc15;
+                transform: scale(1);
+            }
+        }
+
+        .loading-sub {
+            color: #cbd5e6;
+            margin-top: 18px;
+            font-size: 1rem;
+        }
+
+        /* Tooltip / notification */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f5e4c;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            z-index: 2100;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .search-area,
+            .table-wrapper,
+            .bill-actions,
+            .btn-secondary,
+            .discount-panel,
+            .btn-remove,
+            .qty-input,
+            .btn-add {
+                display: none;
+            }
+            .bill-section {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+            .final-amount {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="welcome-text">
+            <div class="welcome-word">LIYANAGE ENTERPRISES</div>
+            <div class="loading-sub">⚡ LIYANAGE ENTERPRISES ⚡</div>
+            <div class="loading-sub" style="font-size: 0.8rem">Loading electrical inventory...</div>
+        </div>
+    </div>
+    <div class="toast-msg" id="toastMsg">💾 Bill saved to your computer</div>
+
+    <div class="app-container">
+        <div class="header">
+            <h1>⚡ LIYANAGE ENTERPRISES - E MARKET</h1>
+            <p>Price List 2026 | Stock Verification | Discount Manager | Beautiful Bill</p>
+        </div>
+
+        <div class="search-area">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search products (MCB, switch, socket, wire...)" autocomplete="off">
+            </div>
+            <button class="btn-secondary" id="resetSearchBtn">⟳ Show All</button>
+            <div class="search-stats" id="searchStats">📋 All items</div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="product-table" id="productTable">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Market (LKR)</th>
+                        <th>Our Price</th>
+                        <th>Discount %</th>
+                        <th>Stock</th>
+                        <th>Qty</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="bill-section">
+            <div class="bill-header">
+                <h3>🧾 SHOPPING CART</h3>
+                <div class="bill-actions">
+                    <button id="clearCartBtn">🗑️ Clear Cart</button>
+                    <button id="saveBillBtn">💾 Save Bill (HTML)</button>
+                    <button id="printBillBtn">🖨️ Print Bill</button>
+                </div>
+            </div>
+            <div id="cartContainer" class="cart-items">
+                <div class="empty-cart-msg">✨ Your cart is empty. Select quantity and add items.</div>
+            </div>
+            <div class="summary-area">
+                <div class="subtotal-line">
+                    <span>💰 SUBTOTAL</span>
+                    <span id="subtotalSpan">LKR 0.00</span>
+                </div>
+                <div class="discount-panel">
+                    <span class="discount-label">🏷️ ADDITIONAL DISCOUNT</span>
+                    <div class="discount-controls">
+                        <span>%</span>
+                        <input type="number" id="discPercent" value="0" min="0" max="100" step="1" placeholder="0">
+                        <span>LKR</span>
+                        <input type="number" id="discAmount" value="0" min="0" step="10" placeholder="0">
+                        <button id="applyDiscountBtn" class="btn-apply">Apply</button>
+                        <button id="clearDiscountBtn" class="btn-clear-discount">Clear</button>
+                    </div>
+                </div>
+                <div class="final-total">
+                    <span class="final-label">💵 FINAL PAYABLE</span>
+                    <span class="final-amount" id="finalAmountSpan">LKR 0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ---------- FULL DATASET (67 products) ----------
+            const products = [
+                { desc: "Cherry Main Switch 40A", market: 2200, our: 1500, stock: 2 },
+                { desc: "Orange Main Switch 40A", market: 1600, our: 1200, stock: 3 },
+                { desc: "Orange - 1 Pole 16A MCB", market: 1000, our: 650, stock: 7 },
+                { desc: "Orange MCB C6", market: 700, our: 500, stock: 1 },
+                { desc: "Orange MCB C32", market: 970, our: 850, stock: 1 },
+                { desc: "Orange - 6A SIGMA", market: 1000, our: 650, stock: 7 },
+                { desc: "Siemens - MCB C6", market: 750, our: 650, stock: 18 },
+                { desc: "Siemens - MCB C16", market: 800, our: 700, stock: 12 },
+                { desc: "Cherry 230V - 440V MCB - C6", market: 650, our: 500, stock: 11 },
+                { desc: "Cherry 230V - 440V MCB - C10", market: 700, our: 600, stock: 0 },
+                { desc: "Cherry 230V - 440V MCB - C16", market: 750, our: 650, stock: 4 },
+                { desc: "Cherry 230V - 440V MCB - C20", market: 870, our: 700, stock: 6 },
+                { desc: "X Pole C6 MCB", market: 650, our: 470, stock: 1 },
+                { desc: "X Pole C16 MCB", market: 750, our: 550, stock: 1 },
+                { desc: "F&G C16 MCB", market: 740, our: 550, stock: 2 },
+                { desc: "F&G C6 MCB", market: 620, our: 470, stock: 3 },
+                { desc: "Orange 15A Single Socket", market: 1000, our: 750, stock: 8 },
+                { desc: "Orange 5A Single Socket", market: 450, our: 270, stock: 0 },
+                { desc: "Orange TV Axal", market: 1270, our: 1100, stock: 14 },
+                { desc: "CLIPSAL 20A Motar Switch", market: 2000, our: 1650, stock: 4 },
+                { desc: "Wireman 20A Motor Switch", market: 1780, our: 1550, stock: 2 },
+                { desc: "Orange Light Dimmer 250V", market: 1700, our: 1500, stock: 3 },
+                { desc: "CLIPSAL Light Dimmer", market: 1600, our: 1450, stock: 1 },
+                { desc: "CLIPSAL Fan Controller", market: 1500, our: 1250, stock: 2 },
+                { desc: "Orange - Telephone Outlet", market: 1245, our: 1100, stock: 14 },
+                { desc: "CLIPSAL - Telephone Outlet", market: 1150, our: 1000, stock: 9 },
+                { desc: "Wireman 1 Gang Switch", market: 310, our: 285, stock: 3 },
+                { desc: "Wireman 2 Gang Switch", market: 385, our: 345, stock: 0 },
+                { desc: "Wireman 3 Gang Switch", market: 830, our: 750, stock: 3 },
+                { desc: "Wireman 4 Gang Switch", market: 1040, our: 950, stock: 10 },
+                { desc: "Wireman 5 Gang Switch", market: 1290, our: 1100, stock: 12 },
+                { desc: "CLIPSAL 1 Gang Switch", market: 280, our: 250, stock: 6 },
+                { desc: "CLIPSAL 2 Gang Switch", market: 350, our: 300, stock: 1 },
+                { desc: "CLIPSAL 3 Gang Switch", market: 800, our: 750, stock: 0 },
+                { desc: "CLIPSAL 4 Gang Switch", market: 1000, our: 900, stock: 38 },
+                { desc: "CLIPSAL 5 Gang Switch", market: 1250, our: 1100, stock: 5 },
+                { desc: "Orange 1 Gang Switch", market: 285, our: 250, stock: 4 },
+                { desc: "Orange 2 Gang Switch", market: 555, our: 450, stock: 1 },
+                { desc: "Orange 3 Gang Switch", market: 700, our: 550, stock: 6 },
+                { desc: "Orange 4 Gang Switch", market: 990, our: 850, stock: 0 },
+                { desc: "Orange 5 Gang Switch", market: 1215, our: 1070, stock: 6 },
+                { desc: "Orange 1 Gang Switch Monaco", market: 340, our: 300, stock: 7 },
+                { desc: "Orange 2 Gang Switch Monaco", market: 640, our: 550, stock: 5 },
+                { desc: "Orange 3 Gang Switch Monaco", market: 900, our: 780, stock: 0 },
+                { desc: "Orange 4 Gang Switch Monaco", market: 1140, our: 1000, stock: 0 },
+                { desc: "Orange 5 Gang Switch Monaco", market: 1380, our: 1150, stock: 12 },
+                { desc: "Orange MCB BOX ( 12 )", market: 3200, our: 2500, stock: 1 },
+                { desc: "Cherry MCB BOX ( 12 )", market: 3000, our: 2000, stock: 1 },
+                { desc: "1 Side - Junction Box", market: 80, our: 60, stock: 41 },
+                { desc: "1 Side - Junction Box BIG", market: 95, our: 65, stock: 16 },
+                { desc: "2 Side - Junction Box ( V SHAPE )", market: 100, our: 70, stock: 19 },
+                { desc: "2 Side - Junction Box", market: 105, our: 75, stock: 2 },
+                { desc: "3 Side - Junction Box", market: 105, our: 80, stock: 3 },
+                { desc: "4 Side - Junction Box", market: 110, our: 90, stock: 12 },
+                { desc: "4 Side - Junction Box BIG", market: 115, our: 95, stock: 6 },
+                { desc: "4 Side - Junction Box ( Close )", market: 120, our: 100, stock: 1 },
+                { desc: "Round Block", market: 125, our: 100, stock: 100 },
+                { desc: "Insulated Wire 30m", market: 1500, our: 1200, stock: 3 },
+                { desc: "Kelani Fire Shield 1 Core 100m", market: 5250, our: 4500, stock: 1 },
+                { desc: "Kelani Fire Shield 2 Core 100m", market: 5450, our: 4850, stock: 1 },
+                { desc: "1 Core 50m", market: 3500, our: 2500, stock: 1 },
+                { desc: "1 Core 30m", market: 2500, our: 1750, stock: 1 },
+            ];
+
+            let requestedQtys = new Array(products.length).fill(0);
+            let cart = [];
+            let filterText = "";
+            let extraDiscountPercent = 0;
+            let extraDiscountAmount = 0;
+            let searchDebounceTimer = null;
+
+            function getItemDiscount(market, ourPrice) {
+                if (market <= 0) return "0";
+                return ((market - ourPrice) / market * 100).toFixed(1);
+            }
+
+            function showLoading(callback) {
+                const loader = document.getElementById("loadingScreen");
+                if (!loader) return;
+                loader.classList.add("active");
+                setTimeout(() => {
+                    if (callback) callback();
+                    setTimeout(() => loader.classList.remove("active"), 200);
+                }, 600);
+            }
+
+            function updateCartUI() {
+                const container = document.getElementById("cartContainer");
+                const subtotalSpan = document.getElementById("subtotalSpan");
+                const finalSpan = document.getElementById("finalAmountSpan");
+                if (!container) return;
+
+                let subtotal = 0;
+                if (cart.length === 0) {
+                    container.innerHTML = '<div class="empty-cart-msg">🧾 Your cart is empty. Select quantity and add items.</div>';
+                    if (subtotalSpan) subtotalSpan.innerHTML = "LKR 0.00";
+                    if (finalSpan) finalSpan.innerHTML = "LKR 0.00";
+                    return;
+                }
+
+                let html = "";
+                cart.forEach((item, idx) => {
+                    const prod = products[item.productIdx];
+                    const disc = getItemDiscount(prod.market, item.unitPrice);
+                    subtotal += item.lineTotal;
+                    html += `
+                        <div class="cart-row" data-cart-index="${idx}">
+                            <div class="cart-item-name">${escapeHtml(item.description)} <span style="font-size:0.7rem; color:#598b78;">(${disc}% off)</span></div>
+                            <div class="cart-item-qty">${item.quantity} pcs</div>
+                            <div class="cart-item-price">LKR ${item.unitPrice.toLocaleString()}</div>
+                            <div class="cart-item-total">LKR ${item.lineTotal.toLocaleString()}</div>
+                            <button class="btn-remove" data-remove-idx="${idx}">✖</button>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                if (subtotalSpan) subtotalSpan.innerHTML = `LKR ${subtotal.toLocaleString()}`;
+
+                let finalTotal = subtotal;
+                if (extraDiscountPercent > 0) finalTotal = finalTotal * (1 - extraDiscountPercent / 100);
+                if (extraDiscountAmount > 0) finalTotal = finalTotal - extraDiscountAmount;
+                if (finalTotal < 0) finalTotal = 0;
+                if (finalSpan) finalSpan.innerHTML = `LKR ${finalTotal.toLocaleString()}`;
+
+                document.querySelectorAll(".btn-remove").forEach((btn) => {
+                    btn.addEventListener("click", (e) => {
+                        const idx = parseInt(btn.getAttribute("data-remove-idx"), 10);
+                        if (!isNaN(idx) && idx >= 0 && idx < cart.length) {
+                            cart.splice(idx, 1);
+                            updateCartUI();
+                        }
+                    });
+                });
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/[&<>]/g, function (m) {
+                    if (m === "&") return "&amp;";
+                    if (m === "<") return "&lt;";
+                    if (m === ">") return "&gt;";
+                    return m;
+                });
+            }
+
+            function addToCart(productIdx, qty) {
+                const prod = products[productIdx];
+                if (qty <= 0 || qty > prod.stock) return false;
+                const existing = cart.find((item) => item.productIdx === productIdx);
+                if (existing) {
+                    const newQty = existing.quantity + qty;
+                    if (newQty > prod.stock) {
+                        alert(`Cannot add ${qty}. Already ${existing.quantity} in cart. Max ${prod.stock}`);
+                        return false;
+                    }
+                    existing.quantity = newQty;
+                    existing.lineTotal = prod.our * newQty;
+                } else {
+                    cart.push({
+                        productIdx: productIdx,
+                        quantity: qty,
+                        lineTotal: prod.our * qty,
+                        description: prod.desc,
+                        unitPrice: prod.our,
+                    });
+                }
+                updateCartUI();
+                return true;
+            }
+
+            function clearCart() {
+                cart = [];
+                updateCartUI();
+            }
+
+            function renderProductTable() {
+                const tbody = document.getElementById("tableBody");
+                if (!tbody) return;
+
+                const lowerFilter = filterText.toLowerCase();
+                const filteredIndices = [];
+                for (let i = 0; i < products.length; i++) {
+                    if (products[i].desc.toLowerCase().includes(lowerFilter)) filteredIndices.push(i);
+                }
+
+                const statsSpan = document.getElementById("searchStats");
+                if (statsSpan) statsSpan.innerHTML = `🔎 ${filteredIndices.length} / ${products.length} items`;
+
+                tbody.innerHTML = "";
+                for (let idx of filteredIndices) {
+                    const p = products[idx];
+                    const req = requestedQtys[idx];
+                    const discValue = getItemDiscount(p.market, p.our);
+                    let stockClass = "stock-green";
+                    let stockLabel = `📦 ${p.stock} pcs`;
+                    if (p.stock === 0) {
+                        stockClass = "stock-red";
+                        stockLabel = "❌ Out of stock";
+                    } else if (p.stock <= 2) {
+                        stockClass = "stock-yellow";
+                        stockLabel = `⚠️ ${p.stock} left`;
+                    }
+
+                    const isAddDisabled = req === 0 || req > p.stock;
+                    const row = tbody.insertRow();
+                    row.insertCell(0).innerHTML = `<strong>${escapeHtml(p.desc)}</strong>`;
+                    row.insertCell(1).innerHTML = `LKR ${p.market.toLocaleString()}`;
+                    row.insertCell(2).innerHTML = `LKR ${p.our.toLocaleString()}`;
+                    row.insertCell(3).innerHTML = `<span class="discount-text">${discValue}%</span>`;
+                    row.insertCell(4).innerHTML = `<span class="stock-badge ${stockClass}">${stockLabel}</span>`;
+
+                    const tdQty = row.insertCell(5);
+                    const qtyInput = document.createElement("input");
+                    qtyInput.type = "number";
+                    qtyInput.min = 0;
+                    qtyInput.value = req;
+                    qtyInput.classList.add("qty-input");
+                    qtyInput.addEventListener("input", (function (i) {
+                        return function (e) {
+                            let val = parseInt(e.target.value);
+                            if (isNaN(val) || val < 0) val = 0;
+                            requestedQtys[i] = val;
+                            renderProductTable();
+                        };
+                    })(idx));
+                    tdQty.appendChild(qtyInput);
+
+                    const tdAction = row.insertCell(6);
+                    const addBtn = document.createElement("button");
+                    addBtn.textContent = "➕ Add";
+                    addBtn.className = "btn-add";
+                    addBtn.disabled = isAddDisabled;
+                    if (!isAddDisabled) {
+                        addBtn.onclick = (function (i) {
+                            return function () {
+                                const currentQty = requestedQtys[i];
+                                if (currentQty > 0 && currentQty <= products[i].stock) {
+                                    addToCart(i, currentQty);
+                                } else {
+                                    alert(`Invalid quantity: ${currentQty}. Max stock: ${products[i].stock}`);
+                                }
+                            };
+                        })(idx);
+                    }
+                    tdAction.appendChild(addBtn);
+                    if (req > p.stock && req > 0) {
+                        const warnSpan = document.createElement("span");
+                        warnSpan.className = "error-msg";
+                        warnSpan.innerText = "exceed";
+                        tdAction.appendChild(warnSpan);
+                    }
+                }
+                updateCartUI();
+            }
+
+            // ----- NEW: Save bill as HTML file to computer -----
+            function saveBillToComputer() {
+                if (cart.length === 0) {
+                    alert("Cart is empty. Add items before saving bill.");
+                    return;
+                }
+                let subtotal = cart.reduce((sum, i) => sum + i.lineTotal, 0);
+                let finalTotal = subtotal;
+                if (extraDiscountPercent > 0) finalTotal = finalTotal * (1 - extraDiscountPercent / 100);
+                if (extraDiscountAmount > 0) finalTotal = finalTotal - extraDiscountAmount;
+                finalTotal = Math.max(0, finalTotal);
+
+                let itemsHtml = "";
+                for (let item of cart) {
+                    itemsHtml += `
+                        <tr style="border-bottom:1px solid #ddd;">
+                            <td style="padding: 12px 8px;">${escapeHtml(item.description)}</td>
+                            <td style="padding: 12px 8px; text-align:center;">${item.quantity}</td>
+                            <td style="padding: 12px 8px; text-align:right;">LKR ${item.unitPrice.toLocaleString()}</td>
+                            <td style="padding: 12px 8px; text-align:right;">LKR ${item.lineTotal.toLocaleString()}</td>
+                        </tr>
+                    `;
+                }
+
+                const billHtml = `<!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Liyanage_Bill_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}</title>
+                    <style>
+                        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 40px; background: #f0f2f5; }
+                        .bill-card { max-width: 880px; margin: 0 auto; background: white; border-radius: 32px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2); overflow: hidden; }
+                        .bill-header { background: #115e46; color: white; padding: 24px 32px; }
+                        .bill-header h1 { margin: 0; font-size: 1.9rem; }
+                        .bill-date { color: #cfe2da; margin-top: 8px; }
+                        .items-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        .items-table th { background: #eef3f0; padding: 14px 10px; text-align: left; }
+                        .summary { padding: 24px 32px; background: #fafefc; border-top: 2px solid #e2efe9; }
+                        .subtotal, .discount-line, .final-line { display: flex; justify-content: space-between; margin: 12px 0; font-size: 1.2rem; }
+                        .final-line { font-size: 1.8rem; font-weight: 800; color: #1a4a3a; border-top: 2px dashed #cfe2d8; padding-top: 16px; margin-top: 16px; }
+                        .footer { text-align: center; padding: 24px; color: #6b8a7c; border-top: 1px solid #e2efe9; }
+                        hr { margin: 16px 0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="bill-card">
+                        <div class="bill-header">
+                            <h1>⚡ LIYANAGE ENTERPRISES</h1>
+                            <p>Electrical & Hardware Solutions</p>
+                            <div class="bill-date">📅 Date: ${new Date().toLocaleString()}</div>
+                        </div>
+                        <div style="padding: 20px 32px;">
+                            <table class="items-table">
+                                <thead>
+                                    <tr><th>Item</th><th>Qty</th><th>Unit Price (LKR)</th><th>Total (LKR)</th></tr>
+                                </thead>
+                                <tbody>
+                                    ${itemsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="summary">
+                            <div class="subtotal"><strong>Subtotal:</strong> <span>LKR ${subtotal.toLocaleString()}</span></div>
+                            <div class="discount-line"><strong>Additional Discount:</strong> <span>${extraDiscountPercent}% + LKR ${extraDiscountAmount.toLocaleString()}</span></div>
+                            <div class="final-line"><strong>💰 FINAL AMOUNT:</strong> <span>LKR ${finalTotal.toLocaleString()}</span></div>
+                        </div>
+                        <div class="footer">
+                            <p>Thank you for shopping at Liyanage Enterprises! ⚡</p>
+                            <p style="font-size:0.75rem;">*This is a computer-generated invoice*</p>
+                        </div>
+                    </div>
+                </body>
+                </html>`;
+                
+                // Create blob and trigger download
+                const blob = new Blob([billHtml], { type: "text/html" });
+                const link = document.createElement("a");
+                const url = URL.createObjectURL(blob);
+                link.href = url;
+                link.download = `Liyanage_Bill_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.html`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                // Show toast notification
+                const toast = document.getElementById("toastMsg");
+                if (toast) {
+                    toast.classList.add("show");
+                    setTimeout(() => toast.classList.remove("show"), 2000);
+                }
+            }
+
+            function printBill() {
+                if (cart.length === 0) {
+                    alert("No items in cart.");
+                    return;
+                }
+                let subtotal = cart.reduce((sum, i) => sum + i.lineTotal, 0);
+                let finalTotal = subtotal;
+                if (extraDiscountPercent > 0) finalTotal = finalTotal * (1 - extraDiscountPercent / 100);
+                if (extraDiscountAmount > 0) finalTotal = finalTotal - extraDiscountAmount;
+                finalTotal = Math.max(0, finalTotal);
+                let rows = "";
+                for (let item of cart) {
+                    rows += `<tr style="border-bottom:1px solid #ddd;"><td style="padding:8px;">${escapeHtml(item.description)}</td><td style="padding:8px;text-align:center;">${item.quantity}</td><td style="padding:8px;text-align:right;">LKR ${item.unitPrice.toLocaleString()}</td><td style="padding:8px;text-align:right;">LKR ${item.lineTotal.toLocaleString()}</td></tr>`;
+                }
+                const win = window.open("", "_blank");
+                win.document.write(`
+                    <html><head><title>Liyanage Electricals Invoice</title><style>
+                        body{font-family:system-ui; margin:40px;} .inv{max-width:800px; margin:auto; border:1px solid #ccc; border-radius:24px; padding:28px;}
+                        h2{color:#166d4e;} .total{font-size:1.7rem; font-weight:800; margin-top:20px;} table{width:100%; border-collapse:collapse;}
+                        th,td{padding:8px; text-align:left;} th{background:#f1f5f9;}
+                    </style></head>
+                    <body><div class="inv"><h2>⚡ LIYANAGE ENTERPRISES</h2><p>Date: ${new Date().toLocaleString()}</p>
+                    <table><thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+                    <div style="margin-top:20px;"><strong>Subtotal:</strong> LKR ${subtotal.toLocaleString()}</div>
+                    <div>Discount: ${extraDiscountPercent}% + LKR ${extraDiscountAmount}</div>
+                    <div class="total">💰 FINAL: LKR ${finalTotal.toLocaleString()}</div>
+                    <footer>Thank you for shopping!</footer></div></body></html>
+                `);
+                win.document.close();
+                win.print();
+            }
+
+            function init() {
+                const searchInput = document.getElementById("searchInput");
+                const resetBtn = document.getElementById("resetSearchBtn");
+                const clearCartBtn = document.getElementById("clearCartBtn");
+                const saveBillBtn = document.getElementById("saveBillBtn");
+                const printBtn = document.getElementById("printBillBtn");
+                const applyDiscountBtn = document.getElementById("applyDiscountBtn");
+                const clearDiscountBtn = document.getElementById("clearDiscountBtn");
+                const discPercentInput = document.getElementById("discPercent");
+                const discAmountInput = document.getElementById("discAmount");
+
+                if (searchInput) {
+                    searchInput.addEventListener("input", (e) => {
+                        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+                        searchDebounceTimer = setTimeout(() => {
+                            showLoading(() => {
+                                filterText = e.target.value;
+                                renderProductTable();
+                            });
+                        }, 250);
+                    });
+                }
+                if (resetBtn) {
+                    resetBtn.addEventListener("click", () => {
+                        showLoading(() => {
+                            filterText = "";
+                            if (searchInput) searchInput.value = "";
+                            renderProductTable();
+                        });
+                    });
+                }
+                if (clearCartBtn) clearCartBtn.addEventListener("click", () => clearCart());
+                if (saveBillBtn) saveBillBtn.addEventListener("click", () => saveBillToComputer());
+                if (printBtn) printBtn.addEventListener("click", () => printBill());
+                if (applyDiscountBtn) {
+                    applyDiscountBtn.addEventListener("click", () => {
+                        if (discPercentInput) extraDiscountPercent = parseFloat(discPercentInput.value) || 0;
+                        if (discAmountInput) extraDiscountAmount = parseFloat(discAmountInput.value) || 0;
+                        if (extraDiscountPercent > 100) extraDiscountPercent = 100;
+                        if (extraDiscountPercent < 0) extraDiscountPercent = 0;
+                        if (extraDiscountAmount < 0) extraDiscountAmount = 0;
+                        updateCartUI();
+                    });
+                }
+                if (clearDiscountBtn) {
+                    clearDiscountBtn.addEventListener("click", () => {
+                        if (discPercentInput) discPercentInput.value = 0;
+                        if (discAmountInput) discAmountInput.value = 0;
+                        extraDiscountPercent = 0;
+                        extraDiscountAmount = 0;
+                        updateCartUI();
+                    });
+                }
+                showLoading(() => {
+                    renderProductTable();
+                });
+            }
+            init();
+        })();
+    </script>
+</body>
+</html>
